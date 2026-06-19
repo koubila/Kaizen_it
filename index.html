@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cloud Privé Local + IA – NAS Managé pour TPE & Indépendants</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Offre cloud privé local managé avec NAS, sauvegardes 3-2-1 et assistant IA documentaire local pour TPE, indépendants et cabinets." />
+  <style>
+    /* --------- RESET & BASE --------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #f7f6f2;
+      --color-surface: #ffffff;
+      --color-surface-alt: #f0ede7;
+      --color-text: #1f1c16;
+      --color-text-muted: #6e6a61;
+      --color-border: #d7d3ca;
+      --color-primary: #01696f;
+      --color-primary-dark: #0c4e54;
+      --color-accent-soft: #cedcd8;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.10);
+      --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      --container-width: 1120px;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1f1e1b;
+      --color-surface-alt: #272622;
+      --color-text: #f3f1eb;
+      --color-text-muted: #a4a095;
+      --color-border: #3a3832;
+      --color-primary: #4f98a3;
+      --color-primary-dark: #227f8b;
+      --color-accent-soft: #313b3b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.75);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ece9e0, var(--color-bg) 48%);
+      color: var(--color-text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* --------- LAYOUT --------- */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: var(--container-width);
+      padding-inline: var(--space-4);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-3);
+      gap: var(--space-4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 20% 20%, #b7f1ff 0, #b7f1ff 12%, transparent 50%),
+        radial-gradient(circle at 80% 80%, #45a39d 0, #45a39d 18%, transparent 55%),
+        linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 85%);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .brand-tagline {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.2rem;
+      height: 2px;
+      background: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+    }
+
+    .btn-outline {
+      border-color: var(--color-border);
+      background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+      color: var(--color-text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--color-text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--color-primary-dark);
+      border-color: var(--color-border);
+      background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    section {
+      padding-block: var(--space-10);
+    }
+
+    /* --------- HERO --------- */
+    .hero {
+      padding-block: var(--space-12);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-10);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+      background: color-mix(in srgb, var(--color-accent-soft) 55%, transparent);
+      color: var(--color-primary-dark);
+      font-size: 0.78rem;
+      font-weight: 550;
+      margin-bottom: var(--space-3);
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34,197,94,0.18);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero h1 span {
+      color: var(--color-primary-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      max-width: 34rem;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .hero-note strong {
+      color: var(--color-primary-dark);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top right, var(--color-accent-soft), var(--color-surface) 48%);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-6);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .hero-metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .hero-metric {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .hero-metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-metric-value {
+      font-size: 1.1rem;
+      font-weight: 650;
+    }
+
+    .hero-metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(22,163,74,0.08);
+      color: #15803d;
+      font-size: 0.78rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero-metric-pill span {
+      font-weight: 650;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      background: color-mix(in srgb, var(--color-surface-alt) 80%, transparent);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fbbf24;
+    }
+
+    /* --------- SOCIAL PROOF --------- */
+    .social-proof {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: center;
+      margin-top: var(--space-4);
+    }
+
+    .social-logos {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .logo-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+      font-size: 0.8rem;
+    }
+
+    /* --------- SECTIONS TITLES --------- */
+    .section-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      font-size: 0.98rem;
+      color: var(--color-text-muted);
+      max-width: 36rem;
+      margin-bottom: var(--space-6);
+    }
+
+    /* --------- BENEFITS --------- */
+    .benefits {
+      background: radial-gradient(circle at top right, rgba(1,105,111,0.06), var(--color-bg) 55%);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .benefit-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .benefit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--color-accent-soft) 60%, transparent);
+      color: var(--color-primary-dark);
+      font-size: 1rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .benefit-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .benefit-text {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* --------- PRICING --------- */
+    .pricing {
+      background: var(--color-surface);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .pricing-card {
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border);
+      background: color-mix(in srgb, var(--color-bg) 88%, var(--color-surface) 12%);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
+      background: radial-gradient(circle at top left, rgba(1,105,111,0.14), var(--color-surface));
+      transform: translateY(-2px);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary-dark);
+      background: color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .pricing-name {
+      font-weight: 650;
+      font-size: 1.1rem;
+    }
+
+    .pricing-tagline {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .pricing-price {
+      font-size: 1.5rem;
+      font-weight: 650;
+      margin-top: var(--space-2);
+    }
+
+    .pricing-period {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .pricing-list {
+      list-style: none;
+      margin-top: var(--space-3);
+      padding-left: 0;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .pricing-list li::before {
+      content: "✓";
+      display: inline-block;
+      margin-right: 0.45rem;
+      font-weight: 650;
+      color: #16a34a;
+    }
+
+    .pricing-footer {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+    }
+
+    /* --------- HOW IT WORKS --------- */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .step-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      border: 1px dashed var(--color-border);
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+      color: var(--color-primary-dark);
+      background: color-mix(in srgb, var(--color-accent-soft) 45%, transparent);
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* --------- FAQ + CONTACT --------- */
+    .faq-contact {
+      background: var(--color-bg);
+    }
+
+    .faq-contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: flex-start;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: var(--space-4);
+    }
+
+    .faq-q {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-4);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.86rem;
+    }
+
+    .field label {
+      font-weight: 550;
+    }
+
+    .field small {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    input, textarea, select {
+      border-radius: 0.6rem;
+      border: 1px solid var(--color-border);
+      padding: 0.55rem 0.7rem;
+      font: inherit;
+      color: inherit;
+      background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 1px var(--color-primary);
+      background: var(--color-surface);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* --------- FOOTER --------- */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding-block: var(--space-4);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    /* --------- RESPONSIVE --------- */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .pricing-grid,
+      .steps-grid,
+      .faq-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-block: var(--space-8);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .hero-card {
+        margin-bottom: var(--space-4);
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding-block: var(--space-8);
+      }
+
+      .benefits-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pricing-card {
+        padding: var(--space-4);
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .social-proof {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo-mark">CP</div>
+        <div class="brand-text">
+          <div class="brand-name">Cloud Privé Local</div>
+          <div class="brand-tagline">NAS managé & IA documentaire</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#benefits">Pourquoi</a>
+        <a href="#pricing">Packs</a>
+        <a href="#how-it-works">Comment ça marche</a>
+        <a href="#faq-contact">FAQ & Contact</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Audit gratuit
+        </button>
+        <button class="btn theme-toggle" type="button" id="themeToggle" aria-label="Basculer thème clair/sombre">
+          ☾
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Cloud privé local géré pour TPE & indépendants
+          </div>
+          <h1>
+            Votre <span>cloud privé à domicile</span> avec sauvegardes 3‑2‑1 et assistant IA local.
+          </h1>
+          <p class="hero-subtitle">
+            Gardez vos fichiers chez vous, sécurisés et sauvegardés, tout en profitant d’un assistant IA local qui retrouve, résume
+            et organise vos documents, sans envoyer vos données vers des services grand public.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Planifier un audit gratuit
+            </button>
+            <button class="btn btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+              Voir les packs & tarifs
+            </button>
+          </div>
+          <div class="hero-note">
+            <strong>Idéal pour</strong> : agences, cabinets, indépendants, TPE 1‑20 postes qui veulent garder le contrôle de leurs données.
+          </div>
+          <div class="social-proof">
+            <span>Inspiré des meilleures pratiques d’infogérance cloud et de landing pages B2B modernes.</span>
+            <div class="social-logos">
+              <div class="logo-pill">Cloud privé</div>
+              <div class="logo-pill">Sauvegarde 3‑2‑1</div>
+              <div class="logo-pill">IA locale</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card" aria-label="Résumé de l’offre cloud privé local managé">
+            <div class="hero-metric-row">
+              <div class="hero-metric">
+                <div class="hero-metric-label">Données</div>
+                <div class="hero-metric-value">Chez vous, sur votre NAS</div>
+                <div class="hero-metric-pill"><span>3‑2‑1</span> Sauvegardes</div>
+              </div>
+              <div class="hero-metric">
+                <div class="hero-metric-label">Assistant IA</div>
+                <div class="hero-metric-value">Indexe vos dossiers métier</div>
+                <div style="font-size:0.8rem;color:var(--color-text-muted);margin-top:0.25rem;">
+                  Recherche, résumés et Q&A sur vos documents.
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="hero-metric-label">Géré pour vous</div>
+              <p style="font-size:0.9rem;color:var(--color-text-muted);margin-top:0.25rem;">
+                Nous installons votre NAS chez vous, configurons les sauvegardes locales et cloud, et surveillons le tout.
+                Vous gardez un point de contact unique pour vos données.
+              </p>
+            </div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Déploiement en 1 à 2 jours sur Lyon / Auvergne‑Rhône‑Alpes
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="benefits">
+      <div class="container">
+        <div class="section-eyebrow">Pourquoi un cloud privé local managé ?</div>
+        <h2 class="section-title">Sécuriser, reprendre, retrouver. Sans quitter votre bureau.</h2>
+        <p class="section-lead">
+          Un simple NAS ne suffit pas : il faut une vraie stratégie de sauvegarde, de supervision et de restauration,
+          ainsi qu’un accompagnement humain en cas d’incident. Nous fournissons l’ensemble, clé en main.
+        </p>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">🔐</div>
+            <h3 class="benefit-title">Vos données restent chez vous</h3>
+            <p class="benefit-text">
+              Les fichiers sont stockés sur un NAS installé dans vos locaux, avec partitions par équipe ou par activité.
+              Vous contrôlez physiquement vos données, tout en gardant un accès distant sécurisé.
+            </p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">🧬</div>
+            <h3 class="benefit-title">Sauvegardes 3‑2‑1 gérées</h3>
+            <p class="benefit-text">
+              Sauvegardes automatiques sur plusieurs supports, avec une copie externalisée chiffrée.
+              Nous testons régulièrement les restaurations pour éviter la mauvaise surprise le jour où vous en avez besoin.
+            </p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">🤖</div>
+            <h3 class="benefit-title">Assistant IA sur vos documents</h3>
+            <p class="benefit-text">
+              Une IA locale indexe les dossiers que vous choisissez : compta, contrats, clients…
+              Elle retrouve un document, en génère un résumé, ou répond à des questions en s’appuyant sur vos fichiers.
+            </p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">🧭</div>
+            <h3 class="benefit-title">Accompagnement & conseil</h3>
+            <p class="benefit-text">
+              Audit initial, recommandations, mise en place des bonnes pratiques (droits, arborescence, règles de nommage),
+              puis points réguliers pour faire évoluer votre infra à votre rythme.
+            </p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">📈</div>
+            <h3 class="benefit-title">Visibilité et rapports</h3>
+            <p class="benefit-text">
+              Tableaux de bord synthétiques, alertes en cas de problème de sauvegarde ou d’espace,
+              rapport de test de restauration et résumé simple pour la direction.
+            </p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">⚖️</div>
+            <h3 class="benefit-title">Pensé pour les TPE & cabinets</h3>
+            <p class="benefit-text">
+              Une offre adaptée aux indépendants et petites structures qui ont besoin de sérieux (RGPD, confidentialité)
+              sans devoir embaucher un DSI ou gérer une usine à gaz.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing">
+      <div class="container">
+        <div class="section-eyebrow">Packs & Tarifs</div>
+        <h2 class="section-title">Trois packs simples, adaptés aux TPE, indépendants et petits cabinets.</h2>
+        <p class="section-lead">
+          Un investissement initial pour le matériel et l’installation, puis un abonnement mensuel prévisible pour la
+          maintenance, la supervision et les sauvegardes. Les tarifs exacts sont ajustés en fonction du volume de données,
+          du nombre de postes et de vos contraintes métier.
+        </p>
+        <div class="pricing-grid">
+          <!-- Pack Local -->
+          <article class="pricing-card">
+            <h3 class="pricing-name">Pack Local</h3>
+            <p class="pricing-tagline">Le NAS managé pour centraliser et sécuriser vos fichiers.</p>
+            <div class="pricing-price">à partir de 99&nbsp;€<span class="pricing-period"> / mois</span></div>
+            <ul class="pricing-list">
+              <li>NAS installé sur site (2 à 4 baies, disques inclus)</li>
+              <li>Partage de fichiers par équipe / activité</li>
+              <li>Sauvegardes locales planifiées et vérifiées</li>
+              <li>Mises à jour et supervision basique du NAS</li>
+              <li>1 contrôle de santé complet par an</li>
+            </ul>
+            <div class="pricing-footer">
+              <div>Installation & matériel : sur devis, typiquement 1&nbsp;500–2&nbsp;000&nbsp;€ HT pour une TPE.</div>
+              <button class="btn btn-outline" type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Demander un devis Pack Local
+              </button>
+            </div>
+          </article>
+
+          <!-- Pack Sérénité -->
+          <article class="pricing-card featured">
+            <div class="pricing-badge">Le plus choisi</div>
+            <h3 class="pricing-name">Pack Sérénité</h3>
+            <p class="pricing-tagline">Cloud privé local managé + sauvegardes 3‑2‑1 & tests de restauration.</p>
+            <div class="pricing-price">à partir de 249&nbsp;€<span class="pricing-period"> / mois</span></div>
+            <ul class="pricing-list">
+              <li>Toutes les fonctionnalités du Pack Local</li>
+              <li>Sauvegarde externalisée chiffrée (cloud FR/UE)</li>
+              <li>Surveillance 24/7 des tâches de sauvegarde</li>
+              <li>Tests de restauration planifiés (1–2x / an)</li>
+              <li>Support mail/téléphone en heures ouvrées</li>
+              <li>Rapport de santé trimestriel du NAS & des sauvegardes</li>
+            </ul>
+            <div class="pricing-footer">
+              <div>Idéal TPE 5–20 postes, cohérent avec les fourchettes d’infogérance observées en France pour ce périmètre.</div>
+              <button class="btn btn-primary" type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Planifier un audit Sérénité
+              </button>
+            </div>
+          </article>
+
+          <!-- Pack IA Privée -->
+          <article class="pricing-card">
+            <h3 class="pricing-name">Pack IA Privée</h3>
+            <p class="pricing-tagline">Sérénité + Assistant IA local sur vos dossiers métier.</p>
+            <div class="pricing-price">à partir de 399&nbsp;€<span class="pricing-period"> / mois</span></div>
+            <ul class="pricing-list">
+              <li>Toutes les fonctionnalités du Pack Sérénité</li>
+              <li>Assistant IA local (RAG) déployé sur votre infra</li>
+              <li>Indexation de dossiers ciblés (compta, clients, contrats…)</li>
+              <li>Recherche, résumé et Q&A sur vos documents</li>
+              <li>Formation de vos équipes (session de 2 heures)</li>
+              <li>Revue semestrielle des périmètres indexés</li>
+            </ul>
+            <div class="pricing-footer">
+              <div>Parfait pour cabinets, agences et structures avec forte volumétrie documentaire.</div>
+              <button class="btn btn-outline" type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Parler de l’IA Privée
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-eyebrow">Processus</div>
+        <h2 class="section-title">Un déploiement en 5 étapes, sans bouleverser votre quotidien.</h2>
+        <p class="section-lead">
+          L’objectif n’est pas de tout révolutionner, mais de sécuriser ce que vous avez déjà, puis d’ajouter de l’intelligence
+          là où cela apporte un gain immédiat.
+        </p>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3 class="step-title">Audit express</h3>
+            <p class="step-text">
+              Visio de 30–60&nbsp;min pour comprendre votre organisation, vos outils, vos volumes et vos contraintes métier
+              (RGPD, confidentialité, mobilité…).
+            </p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3 class="step-title">Proposition & plan</h3>
+            <p class="step-text">
+              Taille du NAS, stratégie de sauvegarde 3‑2‑1, options IA locale. Vous validez le pack et le budget, nous définissons
+              ensemble la fenêtre d’intervention.
+            </p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3 class="step-title">Installation sur site</h3>
+            <p class="step-text">
+              Livraison, installation et configuration du NAS, des droits d’accès, de l’accès distant sécurisé et des premières
+              sauvegardes. Peu ou pas d’interruption pour vos équipes.
+            </p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">04</div>
+            <h3 class="step-title">Sauvegardes & tests</h3>
+            <p class="step-text">
+              Mise en place de la sauvegarde externalisée chiffrée, paramétrage des rétentions, test complet de restauration et
+              remise d’un rapport clair.
+            </p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">05</div>
+            <h3 class="step-title">IA locale & accompagnement</h3>
+            <p class="step-text">
+              (Pack IA) Indexation de vos dossiers métier, configuration de l’assistant IA et formation. Puis suivi régulier,
+              supervision et conseils pour faire évoluer votre cloud privé.
+            </p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">∞</div>
+            <h3 class="step-title">Support & MCO</h3>
+            <p class="step-text">
+              Surveillance, mises à jour, vérification des sauvegardes, aide aux petites demandes du quotidien. Vous gardez un
+              interlocuteur unique qui connaît votre environnement.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + CONTACT -->
+    <section id="faq-contact" class="faq-contact">
+      <div class="container faq-contact-grid">
+        <div>
+          <div class="section-eyebrow">FAQ</div>
+          <h2 class="section-title">Questions fréquentes sur le cloud privé local & l’IA.</h2>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3 class="faq-q">Qui a accès à mes données ?</h3>
+              <p class="faq-a">
+                Vos données restent sur votre NAS, chez vous. L’accès est limité aux comptes que vous autorisez.
+                Pendant l’installation et la maintenance, nous intervenons avec des comptes d’administration traçables et
+                uniquement pour les opérations prévues au contrat.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3 class="faq-q">Que se passe‑t‑il si le NAS tombe en panne ou si je subis un ransomware ?</h3>
+              <p class="faq-a">
+                Avec les packs Sérénité et IA Privée, nous mettons en place une stratégie de sauvegarde 3‑2‑1 avec copie externalisée
+                chiffrée et tests de restauration. En cas d’incident, on restaure depuis les sauvegardes ou les snapshots, selon
+                ce qui est le plus adapté.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3 class="faq-q">L’IA voit‑elle tous mes fichiers ?</h3>
+              <p class="faq-a">
+                Non. L’assistant IA est limité aux dossiers que vous choisissez (comptabilité, clients, contrats…).
+                Il fonctionne en local ou sur une infra maîtrisée, sans envoyer vos fichiers vers des services externes grand public.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3 class="faq-q">Comment sont calculés les tarifs exacts ?</h3>
+              <p class="faq-a">
+                Nous prenons en compte le nombre de postes, le volume de données à sauvegarder, la criticité de votre activité,
+                les exigences de disponibilité et l’option IA. Après un audit gratuit, vous recevez un devis détaillé.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <aside id="contact" class="contact-card">
+          <h3>Parlons de votre cloud privé</h3>
+          <p>
+            Laissez quelques informations sur votre structure. Nous vous recontactons sous 24 à 48&nbsp;h ouvrées
+            pour un audit gratuit et une estimation personnalisée.
+          </p>
+          <form class="form-grid">
+            <div class="field">
+              <label for="name">Nom / Société</label>
+              <input id="name" name="name" type="text" placeholder="Ex. : Studio Dupont, Cabinet Martin" />
+            </div>
+            <div class="field">
+              <label for="email">E‑mail professionnel</label>
+              <input id="email" name="email" type="email" placeholder="vous@exemple.fr" />
+            </div>
+            <div class="field">
+              <label for="size">Taille de votre structure</label>
+              <select id="size" name="size">
+                <option value="">Sélectionnez…</option>
+                <option value="indep">Indépendant(e)</option>
+                <option value="tpe-1-5">TPE 1‑5 postes</option>
+                <option value="tpe-6-20">TPE 6‑20 postes</option>
+                <option value="pme-21-50">PME 21‑50 postes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pack">Pack envisagé</label>
+              <select id="pack" name="pack">
+                <option value="">Je ne sais pas encore</option>
+                <option value="local">Pack Local</option>
+                <option value="serenite">Pack Sérénité</option>
+                <option value="ia">Pack IA Privée</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Contexte & besoins</label>
+              <textarea id="message" name="message" placeholder="Quelques lignes sur votre activité, vos outils actuels et ce que vous aimeriez améliorer."></textarea>
+              <small>Ex. : “10 postes, beaucoup de contrats PDF, besoin d’un accès distant et d’éviter toute perte de données.”</small>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Envoyer ma demande d’audit
+            </button>
+            <p style="font-size:0.75rem;color:var(--color-text-muted);">
+              Ce formulaire est un exemple statique. Branchez‑le sur votre propre backend ou outil de collecte (form backend, CRM, etc.).
+            </p>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="yearSpan"></span> Cloud Privé Local + IA – Exemple de landing page.</div>
+      <div class="footer-links">
+        <a href="#hero">Haut de page</a>
+        <a href="#pricing">Packs</a>
+        <a href="#faq-contact">FAQ & Contact</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Thème clair / sombre
+  (function() {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    function setIcon() {
+      toggle.textContent = root.getAttribute('data-theme') === 'dark' ? '☀︎' : '☾';
+    }
+    toggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      setIcon();
+    });
+    setIcon();
+  })();
+
+  // Année footer
+  document.getElementById('yearSpan').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
